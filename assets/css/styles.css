@@ -272,3 +272,11 @@ footer a{color:#bcd2d0}footer a:hover{color:var(--amber)}
 .news-item .body{color:var(--slate);margin:.35rem 0 0;font-size:.97rem}
 .news-item + .news-item{margin-top:1rem}
 .feed-foot{margin-top:1.2rem}
+
+/* Phones: the header's Resources button is in the menu too, and there isn't room for both. */
+@media(max-width:480px){
+  .nav-cta .btn{display:none}
+  .hero .wrap>*{min-width:0}
+  .hero-card a{overflow-wrap:anywhere}
+  .res-grid{grid-template-columns:minmax(0,1fr)}
+}

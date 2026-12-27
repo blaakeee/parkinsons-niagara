@@ -83,6 +83,17 @@ function np_cache_is_cold($cache, $cache_minutes) {
     return (time() - (int)$cache['fetched_at']) > ($cache_minutes * 60);
 }
 
+/**
+ * May we contact Google for this now? At most once a minute, so while Google is down a visitor
+ * waits for it once, not on every page.
+ */
+function np_may_try($key) {
+    $file = np_cache_dir() . '/' . $key . '.tried';
+    if (is_file($file) && time() - (int)@filemtime($file) < 60) return false;
+    @touch($file);
+    return true;
+}
+
 /** Days since last successful fetch, or null if never. */
 function np_days_since($fetched_at) {
     if (!$fetched_at) return null;

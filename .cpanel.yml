@@ -6,6 +6,6 @@ deployment:
     - /bin/rm -f $DEPLOYPATH/index.html
     - /bin/rm -f $DEPLOYPATH/README.md $DEPLOYPATH/EDITORS.md $DEPLOYPATH/SETUP-news-events.md $DEPLOYPATH/MAINTAINERS.md $DEPLOYPATH/ROADMAP.md
     - /bin/rm -f $DEPLOYPATH/.cpanel.yml $DEPLOYPATH/screenshot.png
-    - /bin/rm -rf $DEPLOYPATH/.git
+    - /bin/rm -rf $DEPLOYPATH/.git $DEPLOYPATH/tests
     - /bin/mkdir -p $DEPLOYPATH/cache
     - /bin/chmod 775 $DEPLOYPATH/cache
