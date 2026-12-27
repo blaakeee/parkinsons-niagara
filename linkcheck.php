@@ -14,9 +14,10 @@
  * needs eyes, not a scraper.
  *
  * HOW TO USE
- *   - In a browser: visit /linkcheck.php (consider removing it after launch,
- *     or protect it, since it's an internal tool — it exposes nothing
- *     sensitive, it just isn't for visitors).
+ *   - By hand: in cPanel -> "Terminal", run
+ *       php /home/USERNAME/public_html/linkcheck.php
+ *     It doesn't run in a browser: every visit would contact several other
+ *     sites, so a stranger could use it to pester them.
  *   - On a schedule: add a cPanel cron job, e.g. monthly:
  *       php /home/USERNAME/public_html/linkcheck.php
  *     Pair it with MAILTO in cPanel's cron settings to get the output emailed,
@@ -26,8 +27,12 @@
  */
 
 @ini_set('display_errors', '0');
-$cli = (php_sapi_name() === 'cli');
-if (!$cli) header('Content-Type: text/plain; charset=utf-8');
+// REQUEST_METHOD is set only for web visits. Checking it, not the PHP type, keeps cron working on
+// hosts whose cron uses the CGI version of PHP.
+if (isset($_SERVER['REQUEST_METHOD'])) {
+    http_response_code(404);
+    exit;
+}
 
 $dir = __DIR__;
 $own_host = 'parkinsonsniagara.ca';

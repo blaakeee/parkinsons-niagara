@@ -62,10 +62,10 @@ moves, a phone number changes. Two things keep this honest:
 
 1. **`linkcheck.php`** — scans the site's own pages for outbound links and checks
    each still responds (reachability only, not content, so no false alarms from
-   layout changes). Run it in a browser at `/linkcheck.php`, or add a monthly
-   cPanel cron job with MAILTO set so a broken link is emailed to you:
+   layout changes). Run it in cPanel's Terminal, or add a monthly cPanel cron job
+   with MAILTO set so a broken link is emailed to you:
        php /home/USERNAME/public_html/linkcheck.php
-   Consider removing or protecting the file after launch — it's an internal tool.
+   It doesn't run in a browser, so strangers can't use it.
 
 2. **A periodic human review.** A link checker can't see that a phone number or
    program detail changed on someone else's page. Put a recurring reminder in a

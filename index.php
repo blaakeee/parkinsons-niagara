@@ -302,7 +302,6 @@ try {
     </div>
     <div class="foot-bottom">
       <span>© 2026 Niagara Parkinson's Support Group · Charitable status in progress</span>
-      <span>Built to be portable — see MAINTAINERS.md</span>
     </div>
   </div>
 </footer>
