@@ -18,6 +18,11 @@ Redirect 301 /index.html /
 RedirectMatch 404 ^/lib(/.*)?$
 RedirectMatch 404 ^/cache(/.*)?$
 
+# Hide dotfiles and the maintainers' notes, in case a deploy leaves one behind.
+# .well-known stays open: the SSL certificate renews through it.
+RedirectMatch 404 ^/\.(?!well-known(/|$))
+RedirectMatch 404 \.md$
+
 # Cache static assets
 <IfModule mod_expires.c>
   ExpiresActive On

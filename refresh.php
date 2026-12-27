@@ -24,9 +24,9 @@ try {
     require_once __DIR__ . '/lib/events.php';
     @date_default_timezone_set($cfg['timezone'] ?? 'America/Toronto');
 
-    // Force a refresh by pretending the cache may be cold: set cache_minutes to 0
-    // just for this run so it always re-fetches when a URL is configured.
-    $cfg['cache_minutes'] = 0;
+    // From cron, always re-fetch. From a browser, at most once a minute, so nobody can make the
+    // site hammer Google by reloading this page.
+    $cfg['cache_minutes'] = isset($_SERVER['REQUEST_METHOD']) ? 1 : 0;
 
     $n = np_news_get($cfg);
     $e = np_events_get($cfg);
