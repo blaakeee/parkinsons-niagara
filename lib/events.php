@@ -282,7 +282,8 @@ function np_events_get($config) {
     }
 
     if (np_cache_is_cold($cache, (int)($config['cache_minutes'] ?? 60)) && np_may_try($key)) {
-        $ics = np_http_get($url);
+        $ics = np_http_get($url, 8, $why);
+        np_note_try($key, $why);
         if ($ics !== null && stripos($ics, 'BEGIN:VCALENDAR') !== false) {
             $parsed = np_events_parse_ics($ics, $tz);
             // Store ALL parsed events (not just upcoming) so the cache stays

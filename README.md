@@ -31,6 +31,7 @@ linked to the originals. The group's own news, from a Google Sheet, is built but
 | `lib/feeds.php` | Headlines from other organizations, with donation appeals left out |
 | `lib/config.php` | The one file to edit to connect them |
 | `linkcheck.php` | Finds links on the site that have stopped working. Runs from cron or a terminal |
+| `alert.php` | Emails you when the calendar or a news source stops loading. Runs daily from cron |
 | `refresh.php` | Optional: refreshes news and events on a schedule |
 | `.cpanel.yml` | Copies the site to the host, leaving these notes out |
 

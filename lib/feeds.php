@@ -50,6 +50,14 @@ function np_feed_wanted($title, $feed) {
     return empty($feed['skip']) || !$has($feed['skip']);
 }
 
+/** Seconds to leave a source alone after its last try: a day if it refused us, an hour if it failed.
+ *  (23 hours, so a check at the same time each day always gets to try.) */
+function np_feed_wait($key) {
+    $last = np_last_try($key);
+    if (preg_match('/^answered 4\d\d/', $last)) return 23 * 3600;
+    return $last === '' || preg_match('/, [1-9]\d* articles read$/', $last) ? 60 : 3600;
+}
+
 function np_feeds_get($config, $now = null) {
     $now     = $now ?? time();
     $minutes = (int)($config['cache_minutes'] ?? 60) === 0 ? 0 : (int)($config['feeds_cache_minutes'] ?? 360);
@@ -62,10 +70,10 @@ function np_feeds_get($config, $now = null) {
         foreach (($group['feeds'] ?? []) as $feed) {
             $key   = 'feed-' . md5($feed['url']);
             $cache = np_cache_load($key);
-            if (np_cache_is_cold($cache, $minutes) && np_may_try($key)) {
+            if (np_cache_is_cold($cache, $minutes) && np_may_try($key, np_feed_wait($key))) {
                 $xml    = np_http_get($feed['url'], 5, $why);
                 $parsed = $xml === null ? [] : np_feed_parse($xml, $feed);
-                @file_put_contents(np_cache_dir() . '/' . $key . '.tried', $why . ', ' . count($parsed) . ' articles read');
+                np_note_try($key, $why . ', ' . count($parsed) . ' articles read');
                 if ($parsed) {
                     np_cache_save($key, $parsed);
                     $cache = ['items' => $parsed];
@@ -94,8 +102,7 @@ function np_feeds_status($config) {
     $lines = [];
     foreach (($config['news_feeds'] ?? []) as $group) {
         foreach (($group['feeds'] ?? []) as $feed) {
-            $file = np_cache_dir() . '/feed-' . md5($feed['url']) . '.tried';
-            $last = is_file($file) ? trim((string)@file_get_contents($file)) : '';
+            $last = np_last_try('feed-' . md5($feed['url']));
             $lines[] = $feed['name'] . ': ' . ($last === '' ? 'not tried yet' : $last);
         }
     }

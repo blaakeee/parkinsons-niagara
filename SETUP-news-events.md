@@ -50,8 +50,18 @@ If news/events never appear, that's the first thing to check.
   the first visit (the first load triggers the fetch).
 - Visit `/refresh.php` once in a browser — it should print `ok news=… events=…`,
   then how the last try went for each headline source (`answered 200` is good, `answered 403` means
-  that site is turning ours away).
+  that site is turning ours away). A source that refuses is left alone for a day, and one that fails for an hour.
   (Optional) add it as an hourly cron job in cPanel to pre-warm the cache.
+
+## 5. Get an email when something stops loading
+
+In cPanel -> **Cron Jobs**, put your address in **Cron Email**, then add a job that runs once a day:
+
+    /usr/local/bin/php -q /home/USERNAME/parkinsonsniagara.ca/alert.php
+
+The first run sends a short message so you know it works (check your spam folder). After that it's
+silent unless the calendar or a news source hasn't loaded for three days. It reminds you weekly until
+that's fixed. After changing `lib/alerts.php`, run `php tests/alerts_test.php`.
 
 ## Headlines from other organizations
 The home page shows headlines from the sources listed under `news_feeds` in `lib/config.php`, in
