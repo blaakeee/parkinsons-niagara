@@ -55,8 +55,10 @@ function np_feeds_get($config, $now = null) {
     $minutes = (int)($config['cache_minutes'] ?? 60) === 0 ? 0 : (int)($config['feeds_cache_minutes'] ?? 360);
     $oldest  = $now - 86400 * (int)($config['feeds_max_age_days'] ?? 120);
     $groups  = [];
+    $newest  = function ($a, $b) { return $b['date'] <=> $a['date']; };
     foreach (($config['news_feeds'] ?? []) as $group) {
         $items = [];
+        $first = [];
         foreach (($group['feeds'] ?? []) as $feed) {
             $key   = 'feed-' . md5($feed['url']);
             $cache = np_cache_load($key);
@@ -69,12 +71,19 @@ function np_feeds_get($config, $now = null) {
                     $cache = ['items' => $parsed];
                 }
             }
+            $mine = [];
             foreach ($cache['items'] as $it) {
-                if ($it['date'] >= $oldest && $it['date'] <= $now + 86400 && np_feed_wanted($it['title'], $feed)) $items[] = $it;
+                if ($it['date'] >= $oldest && $it['date'] <= $now + 86400 && np_feed_wanted($it['title'], $feed)) $mine[] = $it;
             }
+            usort($mine, $newest);
+            // Each source's newest headline goes in first, so a busy source can't crowd out the others.
+            if ($mine) $first[] = array_shift($mine);
+            $items = array_merge($items, $mine);
         }
-        usort($items, function ($a, $b) { return $b['date'] <=> $a['date']; });
-        $items = array_slice($items, 0, (int)($config['feeds_per_group'] ?? 3));
+        usort($first, $newest);
+        usort($items, $newest);
+        $items = array_slice(array_merge($first, $items), 0, (int)($config['feeds_per_group'] ?? 3));
+        usort($items, $newest);
         if ($items) $groups[] = ['title' => $group['title'], 'items' => $items];
     }
     return $groups;
