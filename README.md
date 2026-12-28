@@ -18,8 +18,8 @@ help someone find support quickly, and stay easy to look after when I'm not arou
   saying when they were updated. After a week, the note turns into a warning.
 - **It can be handed over.** It runs on ordinary shared hosting, with no framework, build step or database.
 
-Events come from the group's calendar. The news feed is built but not connected yet, so that section says
-it's coming soon.
+Events come from the group's calendar. News shows headlines from a few trusted Parkinson's organizations,
+linked to the originals. The group's own news, from a Google Sheet, is built but not connected yet.
 
 ## How it works
 
@@ -28,6 +28,7 @@ it's coming soon.
 | `index.php` | Home page, with news and events when they're connected |
 | `events.html`, `resources.html` | Events, and local and national resources |
 | `lib/news.php`, `lib/events.php` | Read the Sheet and Calendar, and keep the last good copy |
+| `lib/feeds.php` | Headlines from other organizations, with donation appeals left out |
 | `lib/config.php` | The one file to edit to connect them |
 | `linkcheck.php` | Finds links on the site that have stopped working. Runs from cron or a terminal |
 | `refresh.php` | Optional: refreshes news and events on a schedule |

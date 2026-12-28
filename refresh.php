@@ -22,6 +22,7 @@ try {
     $cfg = require __DIR__ . '/lib/config.php';
     require_once __DIR__ . '/lib/news.php';
     require_once __DIR__ . '/lib/events.php';
+    require_once __DIR__ . '/lib/feeds.php';
     @date_default_timezone_set($cfg['timezone'] ?? 'America/Toronto');
 
     // From cron, always re-fetch. From a browser, at most once a minute, so nobody can make the
@@ -30,9 +31,11 @@ try {
 
     $n = np_news_get($cfg);
     $e = np_events_get($cfg);
+    $f = np_feeds_get($cfg);
 
     echo "ok  news=" . count($n['items'])
        . "  events=" . count($e['items'])
+       . "  headlines=" . array_sum(array_map(function ($g) { return count($g['items']); }, $f))
        . "  at=" . date('c') . "\n";
 } catch (Throwable $ex) {
     echo "error (handled): " . $ex->getMessage() . "\n";
