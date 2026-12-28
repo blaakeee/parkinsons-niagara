@@ -280,3 +280,17 @@ footer a{color:#bcd2d0}footer a:hover{color:var(--amber)}
   .hero-card a{overflow-wrap:anywhere}
   .res-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Phones: the group's own events come before the news. */
+@media(max-width:800px){.home-feed>div:last-child{order:-1}}
+
+/* Headlines from other organizations */
+.headlines{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.5rem;margin-bottom:1.1rem}
+.news-list + .headlines{margin-top:1.1rem}
+.headlines h3{font-size:1.15rem;font-weight:600;margin:0 0 .4rem}
+.headlines ul{list-style:none;margin:0;padding:0}
+.headlines li{padding:.7rem 0;border-top:1px solid var(--line);line-height:1.4}
+.headlines a{display:block;color:var(--river);font-weight:600;font-size:1.05rem}
+.headlines a:hover{text-decoration:underline}
+.headlines span{color:var(--slate);font-size:.92rem}
+.headlines-note{color:var(--slate);font-size:.95rem;margin:0}

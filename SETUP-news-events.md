@@ -51,13 +51,11 @@ If news/events never appear, that's the first thing to check.
 - Visit `/refresh.php` once in a browser — it should print `ok news=… events=…`.
   (Optional) add it as an hourly cron job in cPanel to pre-warm the cache.
 
-## Not in this version: RSS feeds
-There is a reserved, **disabled** `news_rss_feeds` slot in `lib/config.php` for a
-later feature (auto-pulling headlines from Parkinson Canada, Davis Phinney, etc.).
-It does nothing right now — News comes only from your Google Sheet. The candidate
-feed URLs are parked there as comments so they're not lost. Don't uncomment them
-expecting news to appear; that feature still has to be built, and it's gated
-behind the staleness safeguard on purpose (third-party feeds break silently).
+## Headlines from other organizations
+The home page shows headlines from the sources listed under `news_feeds` in `lib/config.php`, in
+two groups: Canada, and research around the world. Each source can have words to look for or skip,
+which keeps out donation appeals. Read the note there before adding a source. After changing
+`lib/feeds.php`, run `php tests/feeds_test.php`.
 
 ## Keeping external links & contacts current
 External resources (the hospital program, national links) drift slowly — a page

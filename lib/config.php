@@ -31,29 +31,40 @@ return [
     'news_csv_url' => '',
 
     /**
-     * NEWS — RSS feeds (NOT YET ENABLED)
-     * ----------------------------------
-     * This slot is reserved for a later feature: automatically pulling
-     * headlines from outside organizations into the News section, so no one
-     * has to copy them by hand. It is DISABLED right now — the code does not
-     * read this list yet, and nothing here affects the live site. It's here
-     * so the structure is ready, and so the candidate feeds aren't lost.
+     * NEWS — headlines from other organizations (RSS)
+     * -----------------------------------------------
+     * Each group becomes a short list on the home page. Only headlines are shown, and each links
+     * to the original article.
      *
-     * When this feature is built, each entry will be ['name' => ..., 'url' => ...].
-     * Candidate feeds to confirm before switching it on (a feed can move or die
-     * without notice, which is exactly why this is gated behind the staleness
-     * safeguard — see 'stale_after_days' below):
-     *   - Parkinson Canada        https://www.parkinson.ca/feed/            (confirmed working earlier)
-     *   - Davis Phinney Foundation https://davisphinneyfoundation.org/feed/ (confirmed working earlier)
-     *   - Michael J. Fox Foundation — no reliable public feed found; keep as a plain link, not a feed
-     *   - PubMed (Parkinson research) — needs a real saved-search RSS URL generated on PubMed
+     * Before adding a source: is it a charity, hospital, university or government? Does it avoid
+     * selling things and promising cures? News sites that rewrite press releases don't belong here.
      *
-     * To keep it OFF, leave this an empty array.
+     *   'only' => show a headline only if it has one of these words
+     *   'skip' => leave a headline out if it has one of these words (used for donation appeals)
      */
-    'news_rss_feeds' => [
-        // ['name' => 'Parkinson Canada',          'url' => 'https://www.parkinson.ca/feed/'],
-        // ['name' => 'Davis Phinney Foundation',  'url' => 'https://davisphinneyfoundation.org/feed/'],
+    'news_feeds' => [
+        [
+            'title' => 'In Canada',
+            'feeds' => [
+                ['name' => 'Parkinson Canada', 'url' => 'https://www.parkinson.ca/feed/',
+                 'skip' => ['donat', 'to give', 'giving', 'gift', 'doubled', 'match', 'fundrais', 'year-end']],
+            ],
+        ],
+        [
+            'title' => 'Research around the world',
+            'feeds' => [
+                ['name' => 'Davis Phinney Foundation', 'url' => 'https://davisphinneyfoundation.org/feed/',
+                 'only' => ["What's New in Parkinson's"]],
+                ['name' => "The Science of Parkinson's", 'url' => 'https://scienceofparkinsons.com/feed/',
+                 'only' => ['Monthly Research Review']],
+            ],
+        ],
     ],
+
+    /** Headlines per group, how often to look for new ones, and when one is too old to show. */
+    'feeds_per_group'     => 3,
+    'feeds_cache_minutes' => 360,
+    'feeds_max_age_days'  => 120,
 
     /**
      * EVENTS — Google Calendar (public address in iCal format)

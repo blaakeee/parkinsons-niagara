@@ -12,6 +12,7 @@
 $__cfg = [];
 $__news = ['items'=>[], 'fetched_at'=>null, 'stale_days'=>7, 'configured'=>false];
 $__events = ['items'=>[], 'fetched_at'=>null, 'stale_days'=>7, 'configured'=>false];
+$__feeds = [];
 try {
     $__cfg_file = __DIR__ . '/lib/config.php';
     if (is_file($__cfg_file)) {
@@ -20,9 +21,11 @@ try {
     }
     if (is_file(__DIR__ . '/lib/news.php'))   require_once __DIR__ . '/lib/news.php';
     if (is_file(__DIR__ . '/lib/events.php')) require_once __DIR__ . '/lib/events.php';
+    if (is_file(__DIR__ . '/lib/feeds.php'))  require_once __DIR__ . '/lib/feeds.php';
     @date_default_timezone_set($__cfg['timezone'] ?? 'America/Toronto');
     if (function_exists('np_news_get'))   $__news   = np_news_get($__cfg);
     if (function_exists('np_events_get')) $__events = np_events_get($__cfg);
+    if (function_exists('np_feeds_get'))  $__feeds  = np_feeds_get($__cfg);
 } catch (Throwable $e) {
     // Swallow everything: the page renders with empty/fallback feed blocks.
 }
@@ -47,7 +50,7 @@ try {
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/styles.css?v=2">
+<link rel="stylesheet" href="/assets/css/styles.css?v=3">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -164,8 +167,24 @@ try {
               </article>
             <?php endforeach; ?>
           </div>
-        <?php else: ?>
+        <?php elseif (!$__feeds): ?>
           <p class="feed-empty">News updates will appear here soon. In the meantime, feel free to <a href="#connect">get in touch</a>.</p>
+        <?php endif; ?>
+        <?php foreach ($__feeds as $group): ?>
+          <section class="headlines">
+            <h3><?php echo np_e($group['title']); ?></h3>
+            <ul>
+              <?php foreach ($group['items'] as $it): ?>
+                <li>
+                  <a href="<?php echo np_e($it['link']); ?>" target="_blank" rel="noopener"><?php echo np_e($it['title']); ?></a>
+                  <span><?php echo np_e($it['source'] . ' · ' . date('M j, Y', $it['date'])); ?></span>
+                </li>
+              <?php endforeach; ?>
+            </ul>
+          </section>
+        <?php endforeach; ?>
+        <?php if ($__feeds): ?>
+          <p class="headlines-note">These links open other organizations' websites. Research news isn't medical advice, so talk to your doctor before changing any treatment.</p>
         <?php endif; ?>
       </div>
 
