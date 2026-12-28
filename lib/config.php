@@ -65,7 +65,7 @@ return [
      * The same calendar is embedded on the Events page. Leave this
      * blank to hide the "upcoming events" list on the home page.
      */
-    'calendar_ics_url' => '',
+    'calendar_ics_url' => 'https://calendar.google.com/calendar/ical/19209d86aed1bf3685d380ac8512cf446a9c5757cf8a380856f0bf0172e48d56%40group.calendar.google.com/public/basic.ics',
 
     /**
      * How many upcoming events to show in the short list on the home page.

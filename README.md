@@ -18,8 +18,8 @@ help someone find support quickly, and stay easy to look after when I'm not arou
   saying when they were updated. After a week, the note turns into a warning.
 - **It can be handed over.** It runs on ordinary shared hosting, with no framework, build step or database.
 
-The news and events feeds are built but not connected yet. Until they are, those sections say they're
-coming soon.
+Events come from the group's calendar. The news feed is built but not connected yet, so that section says
+it's coming soon.
 
 ## How it works
 
