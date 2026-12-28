@@ -55,7 +55,7 @@ If news/events never appear, that's the first thing to check.
 
 ## Headlines from other organizations
 The home page shows headlines from the sources listed under `news_feeds` in `lib/config.php`, in
-two groups: Canada, and research around the world. Each source can have words to look for or skip,
+two groups: Canada, and research and living well around the world. Every source gets a place before any gets a second. Each source can have words to look for or skip,
 which keeps out donation appeals. Read the note there before adding a source. After changing
 `lib/feeds.php`, run `php tests/feeds_test.php`.
 

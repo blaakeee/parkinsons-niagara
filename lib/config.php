@@ -51,10 +51,14 @@ return [
             ],
         ],
         [
-            'title' => 'Research around the world',
+            'title' => 'Research and living well, around the world',
             'feeds' => [
-                ['name' => 'Davis Phinney Foundation', 'url' => 'https://davisphinneyfoundation.org/feed/',
-                 'only' => ["What's New in Parkinson's"]],
+                // Research only: its feed also carries American politics and its own announcements.
+                ['name' => 'American Parkinson Disease Association', 'url' => 'https://www.apdaparkinson.org/feed/',
+                 'only' => ['research', 'trial', 'treatment', 'study', 'studies'],
+                 'skip' => ['American Parkinson Disease Association', 'APDA', 'congress', 'council', 'federal', 'donat']],
+                ['name' => "Parkinson's Europe", 'url' => 'https://parkinsonseurope.org/feed/',
+                 'skip' => ['recipe', 'donat', 'fundrais']],
                 ['name' => "The Science of Parkinson's", 'url' => 'https://scienceofparkinsons.com/feed/',
                  'only' => ['Monthly Research Review']],
             ],
