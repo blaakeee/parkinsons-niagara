@@ -32,7 +32,7 @@ function np_http_get($url, $timeout = 8, &$why = null) {
             CURLOPT_MAXREDIRS      => 5,
             CURLOPT_TIMEOUT        => $timeout,
             CURLOPT_CONNECTTIMEOUT => $timeout,
-            CURLOPT_USERAGENT      => 'ParkinsonsNiagara-Site/1.0',
+            CURLOPT_USERAGENT      => 'ParkinsonsNiagara-Site/1.0 (+https://parkinsonsniagara.ca)',
             CURLOPT_SSL_VERIFYPEER => true,
         ]);
         $body = curl_exec($ch);
@@ -46,7 +46,7 @@ function np_http_get($url, $timeout = 8, &$why = null) {
     }
 
     // Fallback
-    $ctx = stream_context_create(['http' => ['timeout' => $timeout, 'user_agent' => 'ParkinsonsNiagara-Site/1.0']]);
+    $ctx = stream_context_create(['http' => ['timeout' => $timeout, 'user_agent' => 'ParkinsonsNiagara-Site/1.0 (+https://parkinsonsniagara.ca)']]);
     $body = @file_get_contents($url, false, $ctx);
     $why  = $body === false ? 'no answer' : 'answered';
     return $body === false ? null : $body;
@@ -87,12 +87,12 @@ function np_cache_is_cold($cache, $cache_minutes) {
 }
 
 /**
- * May we contact Google for this now? At most once a minute, so while Google is down a visitor
- * waits for it once, not on every page.
+ * May we contact another site for this now? At most once in $wait seconds, so while it is down a
+ * visitor waits for it once, not on every page.
  */
-function np_may_try($key) {
+function np_may_try($key, $wait = 60) {
     $file = np_cache_dir() . '/' . $key . '.tried';
-    if (is_file($file) && time() - (int)@filemtime($file) < 60) return false;
+    if (is_file($file) && time() - (int)@filemtime($file) < $wait) return false;
     @touch($file);
     return true;
 }

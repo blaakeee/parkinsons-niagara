@@ -48,6 +48,17 @@ check('research, not American politics', $want([
     ['New Potential Treatments for Parkinson’s Disease', 'Prevention Before Diagnosis in Parkinson’s Disease: Platform Trials Explore a New Path to Prevention']);
 check('either kind of apostrophe', np_feed_wanted('What’s New', ['only' => ["What's New"]]), true);
 
+$wait = function ($last) {
+    $key = 'feed-test-' . getmypid();
+    file_put_contents(np_cache_dir() . "/$key.tried", $last);
+    $got = np_feed_wait($key);
+    unlink(np_cache_dir() . "/$key.tried");
+    return $got;
+};
+check('a source that refuses us is left alone for a day', [$wait('answered 403, 0 articles read'), $wait('answered 429, 0 articles read')], [86400, 86400]);
+check('one that fails, for an hour', [$wait('no answer (curl error 28), 0 articles read'), $wait('answered 503, 0 articles read'), $wait('answered 200, 0 articles read')], [3600, 3600, 3600]);
+check('a working one is not held up', [$wait('answered 200, 10 articles read'), $wait('')], [60, 60]);
+
 // Each source gets a place before any gets a second one. Uses saved headlines, so nothing is downloaded.
 $now = time();
 $mix = ['feeds_per_group' => 3, 'news_feeds' => [['title' => 'G', 'feeds' => []]]];

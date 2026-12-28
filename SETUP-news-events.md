@@ -50,7 +50,7 @@ If news/events never appear, that's the first thing to check.
   the first visit (the first load triggers the fetch).
 - Visit `/refresh.php` once in a browser — it should print `ok news=… events=…`,
   then how the last try went for each headline source (`answered 200` is good, `answered 403` means
-  that site is turning ours away).
+  that site is turning ours away). A source that refuses is left alone for a day, and one that fails for an hour.
   (Optional) add it as an hourly cron job in cPanel to pre-warm the cache.
 
 ## Headlines from other organizations
