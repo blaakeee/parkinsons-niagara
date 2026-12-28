@@ -47,7 +47,7 @@ try {
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/styles.css?v=2">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -205,6 +205,8 @@ try {
             <?php endforeach; ?>
           </ul>
           <div class="feed-foot"><a href="/events.html" class="btn btn-outline">See full calendar</a></div>
+        <?php elseif (!empty($__events['configured']) && !empty($__events['fetched_at'])): ?>
+          <p class="feed-empty">Nothing is booked right now. <a href="/events.html">See the calendar</a> or <a href="#connect">ask us what's coming up</a>.</p>
         <?php else: ?>
           <p class="feed-empty">Our events calendar is being set up. <a href="/events.html">View the calendar page</a> or <a href="#connect">ask us what's coming up</a>.</p>
         <?php endif; ?>

@@ -32,6 +32,9 @@ org's name.) Keep the password somewhere the group's organizers can reach it.
    the `data-calendar-id=""` line, and paste the calendar's **Calendar ID**
    (also under "Integrate calendar") between the quotes.
 
+Repeating events work, including single dates that are cancelled or moved. After changing
+`lib/events.php`, run `php tests/events_test.php`.
+
 ## 3. Upload
 
 Upload everything in this folder to `public_html` on WHC (cPanel File Manager or
