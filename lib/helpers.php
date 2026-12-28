@@ -18,9 +18,10 @@ function np_cache_dir() {
 /**
  * Fetch a URL and return its body as a string, or null on any failure.
  * Uses cURL if available, falls back to file_get_contents. Short timeouts
- * so a slow Google never hangs a page load.
+ * so a slow Google never hangs a page load. $why is set to a short reason, for refresh.php.
  */
-function np_http_get($url, $timeout = 8) {
+function np_http_get($url, $timeout = 8, &$why = null) {
+    $why = 'no address';
     if (!$url) return null;
 
     if (function_exists('curl_init')) {
@@ -36,6 +37,7 @@ function np_http_get($url, $timeout = 8) {
         ]);
         $body = curl_exec($ch);
         $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $why  = $body === false ? 'no answer (curl error ' . curl_errno($ch) . ')' : 'answered ' . $code;
         curl_close($ch);
         if ($body !== false && $code >= 200 && $code < 400) {
             return $body;
@@ -46,6 +48,7 @@ function np_http_get($url, $timeout = 8) {
     // Fallback
     $ctx = stream_context_create(['http' => ['timeout' => $timeout, 'user_agent' => 'ParkinsonsNiagara-Site/1.0']]);
     $body = @file_get_contents($url, false, $ctx);
+    $why  = $body === false ? 'no answer' : 'answered';
     return $body === false ? null : $body;
 }
 

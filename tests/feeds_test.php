@@ -25,6 +25,8 @@ check('no date is left out', $titles($rss($item('Undated', 'https://a.org/x', ''
 check('a web page instead of a feed', $titles('<html><body>Down for maintenance</body></html>'), []);
 check('a cut-off feed', $titles('<rss><channel><item><title>Ha'), []);
 check('a feed that defines its own entities is refused', $titles('<!DOCTYPE x [<!ENTITY a "b">]>' . $rss($item('&a;'))), []);
+check('also after a comment', $titles('<?xml version="1.0"?><!-- <rss> --><!DOCTYPE x [<!ENTITY a "b">]>' . '<rss><channel>' . $item('&a;') . '</channel></rss>'), []);
+check('an article that mentions a DOCTYPE is fine', $titles($rss('<item><title>Hi</title><link>https://a.org/x</link><pubDate>Wed, 23 Dec 2026 16:45:32 +0000</pubDate><description><![CDATA[<!DOCTYPE html>]]></description></item>')), ['Hi']);
 
 $cfg = require __DIR__ . '/../lib/config.php';
 $canada = $cfg['news_feeds'][0]['feeds'][0];
