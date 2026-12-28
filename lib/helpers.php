@@ -97,6 +97,15 @@ function np_may_try($key, $wait = 60) {
     return true;
 }
 
+/** Remember how the last try went, and read it back. np_may_try uses the same file for its timing. */
+function np_note_try($key, $what) {
+    @file_put_contents(np_cache_dir() . '/' . $key . '.tried', $what);
+}
+function np_last_try($key) {
+    $file = np_cache_dir() . '/' . $key . '.tried';
+    return is_file($file) ? trim((string)@file_get_contents($file)) : '';
+}
+
 /** Days since last successful fetch, or null if never. */
 function np_days_since($fetched_at) {
     if (!$fetched_at) return null;

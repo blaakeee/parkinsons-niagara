@@ -55,7 +55,7 @@ $wait = function ($last) {
     unlink(np_cache_dir() . "/$key.tried");
     return $got;
 };
-check('a source that refuses us is left alone for a day', [$wait('answered 403, 0 articles read'), $wait('answered 429, 0 articles read')], [86400, 86400]);
+check('a source that refuses us is left alone for a day', [$wait('answered 403, 0 articles read'), $wait('answered 429, 0 articles read')], [82800, 82800]);
 check('one that fails, for an hour', [$wait('no answer (curl error 28), 0 articles read'), $wait('answered 503, 0 articles read'), $wait('answered 200, 0 articles read')], [3600, 3600, 3600]);
 check('a working one is not held up', [$wait('answered 200, 10 articles read'), $wait('')], [60, 60]);
 

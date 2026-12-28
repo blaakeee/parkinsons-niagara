@@ -79,7 +79,8 @@ function np_news_get($config) {
 
     // Refresh if the cache is cold. Any failure keeps the old cache.
     if (np_cache_is_cold($cache, (int)($config['cache_minutes'] ?? 60)) && np_may_try($key)) {
-        $csv = np_http_get($url);
+        $csv = np_http_get($url, 8, $why);
+        np_note_try($key, $why);
         if ($csv !== null && trim($csv) !== '') {
             $parsed = np_news_parse_csv($csv);
             if (!empty($parsed)) {
