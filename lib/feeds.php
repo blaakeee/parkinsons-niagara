@@ -14,7 +14,10 @@ require_once __DIR__ . '/helpers.php';
 
 /** Read a feed into headlines. Links that don't lead to the source's own site are left out. */
 function np_feed_parse($xml, $feed) {
-    if (!function_exists('simplexml_load_string') || stripos($xml, '<!DOCTYPE') !== false) return [];
+    if (!function_exists('simplexml_load_string')) return [];
+    // A feed that defines its own entities is refused. That can only happen before the feed starts;
+    // an article that merely mentions a DOCTYPE is harmless.
+    if (preg_match('/^(?:\xEF\xBB\xBF)?\s*+(?:<\?.*?\?>\s*+|<!--.*?-->\s*+)*+<!DOCTYPE/si', $xml)) return [];
     $was = libxml_use_internal_errors(true);
     $doc = simplexml_load_string(ltrim($xml), 'SimpleXMLElement', LIBXML_NONET | LIBXML_NOCDATA);
     libxml_clear_errors();
@@ -58,8 +61,9 @@ function np_feeds_get($config, $now = null) {
             $key   = 'feed-' . md5($feed['url']);
             $cache = np_cache_load($key);
             if (np_cache_is_cold($cache, $minutes) && np_may_try($key)) {
-                $xml    = np_http_get($feed['url'], 5);
+                $xml    = np_http_get($feed['url'], 5, $why);
                 $parsed = $xml === null ? [] : np_feed_parse($xml, $feed);
+                @file_put_contents(np_cache_dir() . '/' . $key . '.tried', $why . ', ' . count($parsed) . ' articles read');
                 if ($parsed) {
                     np_cache_save($key, $parsed);
                     $cache = ['items' => $parsed];
@@ -74,4 +78,17 @@ function np_feeds_get($config, $now = null) {
         if ($items) $groups[] = ['title' => $group['title'], 'items' => $items];
     }
     return $groups;
+}
+
+/** One line per feed on how the last try went, for refresh.php. */
+function np_feeds_status($config) {
+    $lines = [];
+    foreach (($config['news_feeds'] ?? []) as $group) {
+        foreach (($group['feeds'] ?? []) as $feed) {
+            $file = np_cache_dir() . '/feed-' . md5($feed['url']) . '.tried';
+            $last = is_file($file) ? trim((string)@file_get_contents($file)) : '';
+            $lines[] = $feed['name'] . ': ' . ($last === '' ? 'not tried yet' : $last);
+        }
+    }
+    return $lines;
 }

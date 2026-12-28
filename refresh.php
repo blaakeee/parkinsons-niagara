@@ -36,7 +36,8 @@ try {
     echo "ok  news=" . count($n['items'])
        . "  events=" . count($e['items'])
        . "  headlines=" . array_sum(array_map(function ($g) { return count($g['items']); }, $f))
-       . "  at=" . date('c') . "\n";
+       . "  at=" . date('c') . "\n"
+       . implode("\n", np_feeds_status($cfg)) . "\n";
 } catch (Throwable $ex) {
     echo "error (handled): " . $ex->getMessage() . "\n";
 }
