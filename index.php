@@ -43,7 +43,11 @@ try {
 <meta property="og:title" content="Niagara Parkinson's Support Group">
 <meta property="og:description" content="A local support group for people living with Parkinson's in Niagara, their care partners, and families.">
 <meta property="og:url" content="https://parkinsonsniagara.ca/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://parkinsonsniagara.ca/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Niagara Parkinson's Support Group. Support and community, right here in Niagara.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
