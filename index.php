@@ -35,8 +35,8 @@ try {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Niagara Parkinson's Support Group</title>
-<meta name="description" content="A home for people in the Niagara region living with Parkinson's — support, movement, and trusted resources across St. Catharines, Niagara Falls, and Welland.">
+<title>Niagara Parkinson's Support Group | St. Catharines, Niagara Falls, Welland</title>
+<meta name="description" content="A local support group for people living with Parkinson's in Niagara, their care partners and families. Serving St. Catharines, Niagara Falls, Welland, Fort Erie and region.">
 <link rel="canonical" href="https://parkinsonsniagara.ca/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Niagara Parkinson's Support Group">
@@ -55,6 +55,57 @@ try {
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/styles.css?v=3">
+<!-- Tells search engines who the group is. Keep the phone and email the same as on the page. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://parkinsonsniagara.ca/#website",
+      "url": "https://parkinsonsniagara.ca/",
+      "name": "Niagara Parkinson's Support Group",
+      "inLanguage": "en-CA",
+      "publisher": {
+        "@id": "https://parkinsonsniagara.ca/#group"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://parkinsonsniagara.ca/#group",
+      "name": "Niagara Parkinson's Support Group",
+      "url": "https://parkinsonsniagara.ca/",
+      "logo": "https://parkinsonsniagara.ca/assets/img/favicon-512.png",
+      "image": "https://parkinsonsniagara.ca/assets/img/share.jpg",
+      "description": "A local, community-led support group for people living with Parkinson's in the Niagara region of Ontario, their care partners and families.",
+      "email": "mtoffolo@whiteoaksresort.com",
+      "telephone": "+1-905-321-7006",
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Niagara Region, Ontario, Canada"
+        },
+        {
+          "@type": "City",
+          "name": "St. Catharines, Ontario"
+        },
+        {
+          "@type": "City",
+          "name": "Niagara Falls, Ontario"
+        },
+        {
+          "@type": "City",
+          "name": "Welland, Ontario"
+        },
+        {
+          "@type": "Place",
+          "name": "Fort Erie, Ontario"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
